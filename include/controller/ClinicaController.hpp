@@ -25,6 +25,30 @@ public:
         return consultas_;
     }
 
+    std::vector<Consulta> buscarConsultasPaciente(const std::string& nombre) const {
+        if (estaVacio(nombre)) {
+            throw std::invalid_argument("El nombre de búsqueda es obligatorio.");
+        }
+
+        const auto coincideSinDistinguirMayusculas = [](const std::string& texto,
+                                                        const std::string& patron) {
+            return std::search(
+                texto.begin(), texto.end(), patron.begin(), patron.end(),
+                [](unsigned char caracterTexto, unsigned char caracterPatron) {
+                    return std::tolower(caracterTexto) ==
+                           std::tolower(caracterPatron);
+                }) != texto.end();
+        };
+
+        std::vector<Consulta> resultados;
+        for (const auto& consulta : consultas_) {
+            if (coincideSinDistinguirMayusculas(consulta.paciente, nombre)) {
+                resultados.push_back(consulta);
+            }
+        }
+        return resultados;
+    }
+
     Consulta registrarConsulta(const std::string& paciente,
                                const std::string& especialidad,
                                double montoBase,

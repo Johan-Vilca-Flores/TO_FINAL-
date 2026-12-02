@@ -16,7 +16,7 @@ std::string leerTexto(const std::string& indicacion) {
     std::cout << indicacion;
     std::string texto;
     if (!std::getline(std::cin, texto)) {
-        throw std::runtime_error("Se cerró la entrada de datos.");
+        throw std::runtime_error("Se cerro la entrada de datos.");
     }
     return texto;
 }
@@ -45,7 +45,7 @@ int leerOpcion(const std::string& indicacion, int minimo, int maximo) {
             valor >= minimo && valor <= maximo) {
             return valor;
         }
-        std::cout << "Opción no válida. Intenta de nuevo.\n";
+        std::cout << "Opcion no valida. Intenta de nuevo.\n";
     }
 }
 
@@ -59,7 +59,7 @@ double leerMonto() {
             std::isfinite(monto) && monto > 0.0) {
             return std::round(monto * 100.0) / 100.0;
         }
-        std::cout << "Ingresa un monto válido mayor que cero, por ejemplo 80.00.\n";
+        std::cout << "Ingresa un monto valido mayor que cero, por ejemplo 80.00.\n";
     }
 }
 
@@ -68,7 +68,7 @@ std::unique_ptr<TarifaStrategy> seleccionarTarifa() {
               << "  1. Particular (sin descuento)\n"
               << "  2. Seguro privado (20% de descuento)\n"
               << "  3. SIS (50% de descuento)\n";
-    switch (leerOpcion("Selecciona una opción: ", 1, 3)) {
+    switch (leerOpcion("Selecciona una opcion: ", 1, 3)) {
     case 1:
         return std::make_unique<TarifaParticular>();
     case 2:
@@ -80,11 +80,12 @@ std::unique_ptr<TarifaStrategy> seleccionarTarifa() {
 
 void mostrarMenu() {
     std::cout << "\n========================================\n"
-              << "   SISTEMA DE GESTIÓN CLÍNICA - DEMO\n"
+              << "   SISTEMA DE GESTION CLINICA - DEMO\n"
               << "========================================\n"
               << "  1. Registrar consulta\n"
               << "  2. Ver consultas\n"
               << "  3. Ver resumen de caja\n"
+              << "  4. Buscar consultas por paciente\n"
               << "  0. Salir\n";
 }
 
@@ -97,17 +98,16 @@ void registrarConsulta(ClinicaController& controller) {
         paciente, especialidad, montoBase, *tarifa);
 
     std::cout << "\nConsulta registrada correctamente.\n"
-              << "  Código: " << consulta.id << '\n'
+              << "  Codigo: " << consulta.id << '\n'
               << "  Seguro: " << consulta.aseguradora << '\n'
               << std::fixed << std::setprecision(2)
               << "  Tarifa base: S/ " << consulta.montoBase << '\n'
               << "  A pagar:     S/ " << consulta.montoFinal << '\n';
 }
 
-void mostrarConsultas(const ClinicaController& controller) {
-    const auto& consultas = controller.consultas();
+void mostrarTablaConsultas(const std::vector<Consulta>& consultas) {
     if (consultas.empty()) {
-        std::cout << "\nTodavía no hay consultas registradas.\n";
+        std::cout << "\nTodavia no hay consultas registradas.\n";
         return;
     }
 
@@ -130,6 +130,22 @@ void mostrarConsultas(const ClinicaController& controller) {
     }
 }
 
+void mostrarConsultas(const ClinicaController& controller) {
+    mostrarTablaConsultas(controller.consultas());
+}
+
+void buscarConsultasPaciente(const ClinicaController& controller) {
+    const std::string nombre = leerTextoObligatorio("Nombre o parte del nombre: ");
+    const auto resultados = controller.buscarConsultasPaciente(nombre);
+    if (resultados.empty()) {
+        std::cout << "\nNo se encontraron consultas para ese paciente.\n";
+        return;
+    }
+
+    std::cout << "\nResultados de busqueda: " << resultados.size() << '\n';
+    mostrarTablaConsultas(resultados);
+}
+
 void mostrarResumen(const ClinicaController& controller) {
     const auto cantidad = controller.consultas().size();
     std::cout << "\nResumen de caja\n"
@@ -145,7 +161,7 @@ int main() {
         ClinicaController controller;
         while (true) {
             mostrarMenu();
-            const int opcion = leerOpcion("Elige una opción: ", 0, 3);
+            const int opcion = leerOpcion("Elige una opcion: ", 0, 4);
             switch (opcion) {
             case 1:
                 registrarConsulta(controller);
@@ -155,6 +171,9 @@ int main() {
                 break;
             case 3:
                 mostrarResumen(controller);
+                break;
+            case 4:
+                buscarConsultasPaciente(controller);
                 break;
             case 0:
                 std::cout << "Hasta luego.\n";
