@@ -17,7 +17,7 @@ Implementado:
 - Validación de opciones, montos y datos cargados; los errores de archivo se informan explícitamente.
 - Compilación con C++17 y compilador MinGW-w64/MSYS2.
 
-No implementado todavía: deshacer, Observer, base de datos ni pruebas automatizadas permanentes.
+Pendiente en el sistema: actualizar y eliminar consultas con persistencia; incorporar dos patrones adicionales justificados; aclarar mejor la separación MVC/POO; añadir pruebas automatizadas. La guía no exige una base de datos si se justifica un almacenamiento apropiado, por lo que se conserva CSV.
 
 ## Arquitectura inicial
 
@@ -51,16 +51,23 @@ Usar solo datos ficticios en esta etapa. El CSV local no cifra información y es
 
 ## Próximos hitos
 
-1. Añadir pruebas automatizadas para tarifas, búsqueda y persistencia.
-2. Separar la vista de consola y agregar filtros adicionales al historial de consultas.
-3. Implementar Command/undo y reportes.
-4. Probar manualmente el registro, el filtro y el resumen desde la ventana Qt.
+1. Completar actualización y eliminación de consultas con persistencia.
+2. Aclarar MVC/POO y escoger dos patrones adicionales justificados, de categorías distintas a Strategy.
+3. Añadir pruebas automatizadas y verificar la interacción de la GUI en escritorio.
+4. Preparar capturas, diagramas, documento técnico y diapositivas requeridos.
+5. Considerar Command/undo y reportes solo si aportan a la rúbrica y hay tiempo.
 
 ## Continuidad del proyecto final
 
-Actualizado el 2 de diciembre de 2026. Este repositorio será el proyecto final de TO y se usará para preparar una presentación de avance superior al 60 %. El porcentaje y los requisitos concretos deben contrastarse con la rúbrica del curso; no se deben dar por cumplidos solo porque haya varias funciones implementadas.
+Actualizado el 3 de diciembre de 2026. Este repositorio será el proyecto final de TO y se usará para preparar la entrega de acuerdo con la guía oficial. No afirmar cumplimiento de puntaje ni porcentaje sin comprobar cada requisito.
 
-El usuario aclara que la entrega debe usar las funciones que ya contiene el sistema y que quiere entender qué hace el código, con explicaciones útiles. No ha compartido una rúbrica formal ni una lista más detallada de temas vistos; priorizar que el flujo existente funcione y pueda explicarlo antes de agregar funcionalidades nuevas.
+El usuario quiere entender qué hace el código, con explicaciones útiles, y avanzar sin perder las funciones existentes. Usar la guía oficial recibida el 3 de diciembre como rúbrica de trabajo.
+
+El 3 de diciembre de 2026 se recibió la guía oficial `C:\Users\vilca\Downloads\Practica 7 2026 (1).pdf` (Práctica 07, MVC y patrones de diseño). Requisitos confirmados: aplicación funcional orientada a objetos; MVC claramente separada y demostrable; mínimo tres patrones con justificación (se recomienda cubrir categorías distintas); operaciones CRUD cuando correspondan; validación, excepciones, lógica de negocio y persistencia; repositorio con código, configuración e instrucciones y capturas; diapositivas con diez contenidos indicados; documento técnico con diagramas MVC y de clases; demostración y sustentación de todos los integrantes. La rúbrica suma 20 puntos: funcionamiento 4, MVC 4, patrones 4, POO 2, repositorio/documentación 2, diapositivas 2 y sustentación 2.
+
+Brechas según comparación con el estado del repositorio al 3 de diciembre: solo Strategy está implementado de forma explícita (faltan al menos dos patrones justificados); hay alta/carga/listado/búsqueda, pero no actualización ni eliminación; MVC tiene las vistas y el controlador, aunque el modelo `Consulta` es principalmente una `struct` de datos y la separación de reglas necesita hacerse más evidente; no hay suite de pruebas automatizadas; faltan capturas de la aplicación, diapositivas y documento técnico con diagramas MVC y clases. La GUI compila y arranca en modo offscreen, pero falta verificar su flujo interactivo en escritorio. El CSV local satisface el requisito de persistencia apropiada.
+
+Orden acordado para continuar: **cambios al sistema**: (1) implementar actualización/eliminación y guardarlas en CSV, con pruebas; (2) hacer más explícita y defendible la separación MVC/POO; (3) agregar dos patrones más con propósito real y de categorías distintas a Strategy. Factory Method (creacional) para crear estrategias de tarifa y Adapter (estructural) para desacoplar el controlador del CSV son ideas iniciales que deben diseñarse correctamente antes de implementarse. **Entregables académicos**: verificar la interacción GUI en escritorio; preparar capturas, diagramas MVC y clases, documento técnico, diapositivas y ensayo de sustentación. No afirmar cumplimiento de puntaje o porcentaje sin verificar cada requisito.
 
 Verificación realizada el 30 de noviembre de 2026: compilación con C++17 y prueba de humo manual en una carpeta temporal con las tres tarifas (S/ 100 -> S/ 100, S/ 80 y S/ 50), listado, resumen total de S/ 230 y persistencia al reiniciar.
 
@@ -79,10 +86,10 @@ Avance de GUI del 2 de diciembre de 2026: se creó una vista Qt Widgets con camp
 
 ### Ruta de avance propuesta
 
-1. Confirmar criterios de evaluación y alcance de la entrega.
-2. Fortalecer y verificar el flujo existente con pruebas de tarifas y persistencia.
-3. Completar compilación y prueba de arranque de la GUI Qt.
-4. Añadir pruebas automatizadas y separar la vista de consola si corresponde a los temas solicitados.
-5. Añadir Command/deshacer y reportes solo si el tiempo y la rúbrica lo justifican.
+1. Hacer explícita y defendible la arquitectura MVC/POO.
+2. Implementar dos patrones adicionales a Strategy que respondan a necesidades reales y cubran categorías distintas.
+3. Completar actualización/eliminación y añadir pruebas automatizadas.
+4. Validar la interacción gráfica y preparar capturas, diagramas, documento técnico y diapositivas.
+5. Ensayar la demostración y las preguntas técnicas con todos los integrantes.
 
 La ruta es una propuesta para ordenar el trabajo, no una afirmación de que los hitos estén completados ni de que el proyecto ya alcance el porcentaje requerido.
